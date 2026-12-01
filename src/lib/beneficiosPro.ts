@@ -36,31 +36,32 @@ export const BENEFICIOS: Beneficio[] = [
 export const DIAS_TESTE = 7;
 
 /**
- * (19/11) Oferta do PRO dentro do app (a página de vendas tem a dela): Black Friday, primeiro mês por R$ 1,
+ * (19/11) Oferta do PRO dentro do app (a página de vendas tem a dela): primeiro mês por R$ 1,
  * para todo mundo que é grátis. "teste7" (7 dias grátis) continua existindo para o app da loja (Google Play),
- * onde o pagamento é do Google, e para voltar a ela depois da Black: é só trocar o valor aqui.
+ * onde o pagamento é do Google, e para voltar a ela: é só trocar o valor aqui.
+ * (01/12) Saiu a Black Friday; a oferta "Primeiro mês por R$ 1" continua, agora como "Oferta especial".
  */
 export type OfertaPro = "teste7" | "real1";
 // (25/11) oferta ativa: "real1" = 1º mês por R$ 1 (convertem mais, decisão do Bruno). Pra voltar pro 7 dias grátis é só trocar.
 export const OFERTA_PRO: OfertaPro = "real1";
-const BLACK = (OFERTA_PRO as OfertaPro) === "real1";
+const OFERTA_R1 = (OFERTA_PRO as OfertaPro) === "real1";
 /** Checkout do Doonly PRO na Hotmart; o sck só marca de qual oferta do app veio a venda (relatório da Hotmart) */
-export const CHECKOUT_HOTMART = BLACK
+export const CHECKOUT_HOTMART = OFERTA_R1
   ? "https://pay.hotmart.com/M107866310B?off=8ba1tara&checkoutMode=10&sck=app-r1"
   : "https://pay.hotmart.com/M107866310B?off=elyrqwi7&checkoutMode=10&sck=app-7d";
 /** texto do botão do PRO em todo o app */
-export const CTA_PRO = noAppDaLoja && !lojaPagamentoPronto ? "Conhecer o PRO" : BLACK ? "Primeiro mês por R$ 1" : `Testar grátis por ${DIAS_TESTE} dias`;
+export const CTA_PRO = noAppDaLoja && !lojaPagamentoPronto ? "Conhecer o PRO" : OFERTA_R1 ? "Primeiro mês por R$ 1" : `Testar grátis por ${DIAS_TESTE} dias`;
 /** botão curto (barra fixa da tela do PRO no celular) */
-export const CTA_PRO_CURTO = BLACK ? "Virar PRO" : "Testar grátis";
-/** etiqueta pequena do topo (Início e cabeçalho): na Black ela é preta, com a classe abaixo */
-/** (20/11) no app da loja (Android) a etiqueta da Black aparece igual à da web, só que parada: sem toque e sem link de compra
+export const CTA_PRO_CURTO = OFERTA_R1 ? "Virar PRO" : "Testar grátis";
+/** etiqueta pequena do topo (Início e cabeçalho): com a oferta do R$ 1 ela é preta, com a classe abaixo */
+/** (20/11) no app da loja (Android) a etiqueta aparece igual à da web, só que parada: sem toque e sem link de compra
  *  (o pagamento do Google está desligado e a venda pela Hotmart não entra no app). Decisão do Bruno, com o app em teste fechado. */
-export const ETIQUETA_BLACK = BLACK || noAppDaLoja;
+export const ETIQUETA_BLACK = OFERTA_R1 || noAppDaLoja;
 export const ETIQUETA_SEM_TOQUE = noAppDaLoja;
-export const SELO_TESTE = ETIQUETA_BLACK ? "Black Friday" : `${DIAS_TESTE} dias grátis`;
+export const SELO_TESTE = ETIQUETA_BLACK ? "Oferta especial" : `${DIAS_TESTE} dias grátis`;
 export const CLASSE_SELO = ETIQUETA_BLACK ? " selo-black" : "";
 /** a oferta escrita na tela do PRO */
-export const SELO_OFERTA = BLACK ? "1º mês apenas R$ 1,00" : `${DIAS_TESTE} dias grátis`;
+export const SELO_OFERTA = OFERTA_R1 ? "1º mês apenas R$ 1,00" : `${DIAS_TESTE} dias grátis`;
 /** frase para avisos (Doo, limites) */
-export const CHAMADA_PRO = BLACK ? "Na Black Friday o primeiro mês do PRO sai por R$ 1." : `Teste o PRO grátis por ${DIAS_TESTE} dias.`;
+export const CHAMADA_PRO = OFERTA_R1 ? "O primeiro mês do PRO sai por R$ 1." : `Teste o PRO grátis por ${DIAS_TESTE} dias.`;
 export const PRECO_PRO = "R$ 29,90";

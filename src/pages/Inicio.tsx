@@ -909,7 +909,7 @@ export default function Inicio() {
                 </span>
               ) : (
                 ETIQUETA_BLACK ? (
-                  /* (19/11) Black Friday: a mesma etiqueta que vira, também no computador */
+                  /* (19/11) Oferta do R$ 1: a mesma etiqueta que vira, também no computador */
                   <span className="ini-plan-tag--pc ini-selo-vira"><SeloOferta pc aoTocar={() => navigate("/assinar")} /></span>
                 ) : (
                 <button

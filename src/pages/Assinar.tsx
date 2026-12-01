@@ -98,7 +98,7 @@ function confete(de: HTMLElement | null) {
 }
 const dataBR = (d: Date) => d.toLocaleDateString("pt-BR"); // (19/11) com o ano
 
-// (19/11) o link do checkout vem de beneficiosPro (são duas ofertas em teste: 7 dias grátis e Black Friday por R$ 1)
+// (19/11) o link do checkout vem de beneficiosPro (são duas ofertas em teste: 7 dias grátis e 1º mês por R$ 1)
 
 export default function Assinar() {
   const navigate = useNavigate();
@@ -212,7 +212,7 @@ export default function Assinar() {
         <section className="pro12-bn">
           {brilhos.map((b, i) => <i className="pro12-sp" key={i} style={b} aria-hidden="true" />)}
           <div className="pro12-es">
-            {OFERTA_PRO === "real1" && <span className="pro12-tag">Black Doonly</span>}
+            {OFERTA_PRO === "real1" && <span className="pro12-tag">Oferta especial</span>}
             <h1 className="pro10-t pro12-t">Libere tudo do Doonly</h1>
             <p className="pro12-s">O Doonly grátis já é bom. O PRO é muito melhor.</p>
             {podeAssinar ? (
@@ -251,7 +251,7 @@ export default function Assinar() {
             <div className="pro10-barra">
               <button type="button" className="pro10-voltar" aria-label="Voltar" onClick={() => voltarOuIr(navigate)}><CaretLeft size={22} weight="bold" /></button>
               <span>Doonly PRO</span>
-              {OFERTA_PRO === "real1" && <em className="pro12-tag pro13-tag">Black Doonly</em>}
+              {OFERTA_PRO === "real1" && <em className="pro12-tag pro13-tag">Oferta especial</em>}
             </div>
           )}
           {/* (19/11) celular: os recursos giram em volta da logo; o que para embaixo fica em destaque, com o nome e para que serve */}

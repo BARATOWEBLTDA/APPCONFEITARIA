@@ -18,10 +18,10 @@ const milhar = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 const HOTMART_PRO = 'https://pay.hotmart.com/M107866310B?off=elyrqwi7&checkoutMode=10&sck=lp-pro'
 // trocas de copy da versão /pro: a página não pode falar "grátis / criar conta" se o botão pede cartão.
 // (mais longas primeiro, pra não casar pedaço de outra)
-// (21/11) /pro2: a mesma página PRO, com a oferta da Black Friday do app (1º mês por R$ 1). É o mesmo checkout do botão
+// (21/11) /pro2: a mesma página PRO, com a oferta do app (1º mês por R$ 1). É o mesmo checkout do botão
 // "Virar PRO" do app; sck=lp-pro-r1 separa essa campanha no relatório da Hotmart. A /pro (7 dias) continua igual.
 const HOTMART_PRO_R1 = 'https://pay.hotmart.com/M107866310B?off=8ba1tara&checkoutMode=10&sck=lp-pro-r1'
-// (24/11) /vitalicio: página de Black Friday com pagamento único vitalício (R$ 17,90).
+// (24/11) /vitalicio: oferta especial com pagamento único vitalício (R$ 17,90).
 // Produto novo na Hotmart (e-book "Doonly vitalício", D108642623N) porque a plataforma
 // não deixou cadastrar outro formato pra conta PRO; a ativação vai ser por e-mail casado.
 const HOTMART_VITALICIO = 'https://pay.hotmart.com/D108642623N?checkoutMode=10&sck=lp-vitalicio'
@@ -545,7 +545,7 @@ ${corpoPagina}
 .dl-root #comece .p2-compo__tela, .dl-root #comece .p2-compo__cel{box-shadow:0 30px 56px -26px rgba(60,0,30,.8);}
 .p2-fim{display:flex; flex-direction:column; align-items:center; gap:12px; margin-top:6px;}
 </style>`
-  const HERO_P2 = `<div class="p2-hero-acao">${BT_P2('Quero o PRO por R$ 1', 'dl-btn--medio')}<small>1º mês por R$ 1. Depois, R$ 29,90 por mês.</small><span class="p2-prazo">Oferta de Black Friday · até 30/11</span></div>`
+  const HERO_P2 = `<div class="p2-hero-acao">${BT_P2('Quero o PRO por R$ 1', 'dl-btn--medio')}<small>1º mês por R$ 1. Depois, R$ 29,90 por mês.</small><span class="p2-prazo">Oferta por tempo limitado</span></div>`
   const MEIO_P2 = `<section id="p2-meio" class="alignfull" aria-labelledby="p2-meio-t">
   <h2 id="p2-meio-t">Pare de vender no escuro. <span>Saiba quanto sobra de cada pedido.</span></h2>
   <p>Cardápio, pedidos, agenda, financeiro e ficha técnica no mesmo lugar, a partir de hoje.</p>
@@ -566,7 +566,7 @@ ${corpoPagina}
 `
   corpoPro2 = corpoPro2
     .replace('<section class="dl-secao dl-secao--escura dl-doo" id="doo-ia"', MEIO_P2 + '<section class="dl-secao dl-secao--escura dl-doo" id="doo-ia"')
-    .replace('<div class="dl-comece__acao">', DUVIDAS_P2 + '<div class="dl-comece__acao p2-fim"><span class="p2-prazo">Oferta de Black Friday · até 30/11</span>')
+    .replace('<div class="dl-comece__acao">', DUVIDAS_P2 + '<div class="dl-comece__acao p2-fim"><span class="p2-prazo">Oferta por tempo limitado</span>')
   // (21/11) barra do topo da /pro2: a frase de posicionamento no lugar da oferta, sem a coroa, em degradê suave
   const BARRA_DE = '<img class="dl-barra__coroa" src="/site/media/coroa-barra.webp" width="30" height="20" alt="" decoding="async"><span>PRO por apenas R$ 1 no 1º mês.</span>'
   if (!corpoPro2.includes(BARRA_DE)) throw new Error('pro2: barra do topo não encontrada')
@@ -914,7 +914,7 @@ ${corpoPagina}
     r = r.split(HOTMART_PRO_R1).join(CAD)
       .replace(/<a ([^>]*?)href="#comece"([^>]*)>(\s*(?:<span>)?\s*)(?:Quero o PRO|Ver a oferta)/g, (_m, a: string, b: string, c: string) => `<a ${a}href="${CAD}" data-dl-url="cadastro"${b}>${c}Criar minha conta grátis`)
       .split('Quero o PRO por R$ 1').join('Criar minha conta grátis').split('Quero o PRO').join('Criar minha conta grátis')
-    const sobra = (r.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/R\$ ?1\b(?![.,\d])|Black Friday|hotmart|Ver a oferta|29,90/gi) || [])
+    const sobra = (r.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/R\$ ?1\b(?![.,\d])|Oferta por tempo limitado|hotmart|Ver a oferta|29,90/gi) || [])
     if (sobra.length) throw new Error('raiz: sobrou texto da oferta PRO: ' + sobra.slice(0, 5).join(' | '))
     fs.writeFileSync(app, fazerHtml(r))
   }
@@ -925,12 +925,12 @@ ${corpoPagina}
   const HOTMART_VT_URL_FINAL = HOTMART_VT_URL.replace('sck=lp-pro-r1', 'sck=lp-vitalicio')
   let corpoVitalicio = corpoPro2.split(HOTMART_PRO_R1).join(HOTMART_VT_URL_FINAL)
   for (const [de, para] of TROCAS_VITALICIO) corpoVitalicio = corpoVitalicio.split(de).join(para)
-  // Barra do topo: substitui a frase atual pela da Black Friday vitalícia
+  // Barra do topo: substitui a frase atual pela da oferta vitalícia
   const BARRA_VT_DE_1 = '<span class="p2-unico">O único app feito só para confeitaria</span>'
-  const BARRA_VT_PARA = '<span class="p2-unico"><b>BLACK FRIDAY</b> — Doonly vitalício por R$ 17,90 <small style="opacity:.85">(de R$ 497)</small>. Oferta até domingo.</span>'
+  const BARRA_VT_PARA = '<span class="p2-unico"><b>OFERTA ESPECIAL</b> — Doonly vitalício por R$ 17,90 <small style="opacity:.85">(de R$ 497)</small>. Por tempo limitado.</span>'
   if (corpoVitalicio.includes(BARRA_VT_DE_1)) corpoVitalicio = corpoVitalicio.replace(BARRA_VT_DE_1, BARRA_VT_PARA)
-  // Prazo nos botões: "até 30/11" vira "até domingo" e etiqueta destaca vitalício
-  corpoVitalicio = corpoVitalicio.split('Oferta de Black Friday · até 30/11').join('Oferta vitalícia · até domingo')
+  // Prazo nos botões: etiqueta destaca vitalício, sem data
+  corpoVitalicio = corpoVitalicio.split('Oferta por tempo limitado').join('Oferta vitalícia · por tempo limitado')
   // Dúvidas da oferta — substitui as duas de R$ 1 pelas de vitalício
   const DUV_R1 = /<details><summary>Como funciona o R\$ 1\?<\/summary>[\s\S]*?<\/details>\s*<details><summary>Como eu garanto a oferta\?<\/summary>[\s\S]*?<\/details>/
   const DUV_VT = `<details><summary>É vitalício mesmo?</summary><p>Sim. Você paga R$ 17,90 uma única vez e usa o Doonly PRO para sempre, sem mensalidade.</p></details>
@@ -942,7 +942,7 @@ ${corpoPagina}
   // #p2-meio (botão do meio) e depoimentos: sem R$ 29,90 nem "mês"
   corpoVitalicio = corpoVitalicio.split('R$ 29,90 por mês').join('R$ 17,90 vitalício')
   corpoVitalicio = corpoVitalicio.split('R$ 29,90/mês').join('R$ 17,90 vitalício')
-  fs.writeFileSync(path.join(dist, 'vitalicio.html'), fazerHtml(corpoVitalicio)) // doonly.com.br/vitalicio: Black Friday vitalícia por R$ 17,90
+  fs.writeFileSync(path.join(dist, 'vitalicio.html'), fazerHtml(corpoVitalicio)) // doonly.com.br/vitalicio: oferta vitalícia por R$ 17,90
   fs.writeFileSync(path.join(dist, 'pro2.html'), fazerHtml(corpoPro2))   // doonly.com.br/pro2: PRO com 1º mês por R$ 1
   fs.writeFileSync(path.join(dist, 'testes.html'), fazerHtml(corpoProFinal, true)) // doonly.com.br/testes = igual /pro, sem redirect
 }
