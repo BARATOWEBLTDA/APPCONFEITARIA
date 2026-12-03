@@ -46,6 +46,10 @@
       "destination": "/vitalicio.html"
     },
     {
+      "source": "/gratis",
+      "destination": "/gratis.html"
+    },
+    {
       "source": "/testes",
       "destination": "/testes.html"
     },

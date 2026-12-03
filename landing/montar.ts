@@ -25,6 +25,9 @@ const HOTMART_PRO_R1 = 'https://pay.hotmart.com/M107866310B?off=8ba1tara&checkou
 // Produto novo na Hotmart (e-book "Doonly vitalício", D108642623N) porque a plataforma
 // não deixou cadastrar outro formato pra conta PRO; a ativação vai ser por e-mail casado.
 const HOTMART_VITALICIO = 'https://pay.hotmart.com/D108642623N?checkoutMode=10&sck=lp-vitalicio'
+// (02/12) raiz nova = PÁGINA DE VENDA do Doonly vitalício R$ 17 via Wiapy (checkout externo).
+// A ativação é pelo link /vip/<codigo> entregue no "entregável" da Wiapy (ver supabase/sql/cupom_vitalicio.sql).
+const WIAPY_VITALICIO = 'https://pay.wiapy.com/PZGKgE0x0id'
 const TROCAS_VITALICIO: [string, string][] = [
   ['Quero testar o PRO grátis por 7 dias', 'Quero o vitalício por R$ 17,90'],
   ['Teste o PRO grátis por 7 dias.', 'Vitalício por R$ 17,90 (pagamento único).'],
@@ -900,12 +903,13 @@ ${corpoPagina}
     corpoPro2 = corpoPro2.replace(BARRA_BT, '$1Ver a oferta')
   }
   corpoPro2 = CSS_P2.split('#funcionalidades').join(':is(#funcionalidades,#funcs-b)') + corpoPro2
-  // (21/11) raiz (doonly.com.br, cadastro grátis): a MESMA página da PRO; mudam os botões ("Criar minha conta grátis", para o
-  // cadastro), sai tudo o que fala de preço/oferta e sai a seção "a gente monta" (serviço só do PRO).
+  // (02/12) ANTIGA raiz, agora em doonly.com.br/gratis: a MESMA página da PRO; mudam os botões
+  // ("Criar minha conta grátis", para o cadastro), sai tudo o que fala de preço/oferta e sai a seção
+  // "a gente monta" (serviço só do PRO). A raiz passou a ser a venda do Doonly vitalício R$ 17 (ver abaixo).
   {
     const CAD = 'https://doonly.com.br/cadastro'
     let r = corpoPro2
-    const tira = (re: RegExp, nome: string, por = '') => { if (!re.test(r)) throw new Error('raiz: peça não encontrada: ' + nome); r = r.replace(re, por) }
+    const tira = (re: RegExp, nome: string, por = '') => { if (!re.test(r)) throw new Error('gratis: peça não encontrada: ' + nome); r = r.replace(re, por) }
     tira(/<section class="dl-secao alignfull" id="equipe-faz"[\s\S]*?<\/section>\n?/, 'seção da equipe')
     tira(/<span class="p2-prazo">[\s\S]*?<\/span>/g, 'etiqueta da oferta')
     tira(/<h2 class="dl-h2" id="dl-comece-titulo">[\s\S]*?<\/h2>\s*<p class="tt-comece-sub">[\s\S]*?<\/p>/, 'título da oferta', '<h2 class="dl-h2" id="dl-comece-titulo">Comece agora. <span class="dl-h2__rosa">Crie sua conta grátis.</span></h2><p class="tt-comece-sub">Você cria a sua conta em poucos minutos e já começa a montar o seu cardápio.</p>')
@@ -915,8 +919,8 @@ ${corpoPagina}
       .replace(/<a ([^>]*?)href="#comece"([^>]*)>(\s*(?:<span>)?\s*)(?:Quero o PRO|Ver a oferta)/g, (_m, a: string, b: string, c: string) => `<a ${a}href="${CAD}" data-dl-url="cadastro"${b}>${c}Criar minha conta grátis`)
       .split('Quero o PRO por R$ 1').join('Criar minha conta grátis').split('Quero o PRO').join('Criar minha conta grátis')
     const sobra = (r.replace(/<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>/g, '').match(/R\$ ?1\b(?![.,\d])|Oferta por tempo limitado|hotmart|Ver a oferta|29,90/gi) || [])
-    if (sobra.length) throw new Error('raiz: sobrou texto da oferta PRO: ' + sobra.slice(0, 5).join(' | '))
-    fs.writeFileSync(app, fazerHtml(r))
+    if (sobra.length) throw new Error('gratis: sobrou texto da oferta PRO: ' + sobra.slice(0, 5).join(' | '))
+    fs.writeFileSync(path.join(dist, 'gratis.html'), fazerHtml(r))
   }
   fs.writeFileSync(path.join(dist, 'pro.html'), fazerHtml(corpoPro2))    // (21/11) doonly.com.br/pro passa a ser esta página nova; a /pro antiga continua em /testes
   // (24/11) /vitalicio: clona a /pro2 e troca oferta "R$ 1 no 1º mês" por "R$ 17,90 vitalício"
@@ -942,7 +946,28 @@ ${corpoPagina}
   // #p2-meio (botão do meio) e depoimentos: sem R$ 29,90 nem "mês"
   corpoVitalicio = corpoVitalicio.split('R$ 29,90 por mês').join('R$ 17,90 vitalício')
   corpoVitalicio = corpoVitalicio.split('R$ 29,90/mês').join('R$ 17,90 vitalício')
-  fs.writeFileSync(path.join(dist, 'vitalicio.html'), fazerHtml(corpoVitalicio)) // doonly.com.br/vitalicio: oferta vitalícia por R$ 17,90
+  fs.writeFileSync(path.join(dist, 'vitalicio.html'), fazerHtml(corpoVitalicio)) // doonly.com.br/vitalicio: oferta vitalícia por R$ 17,90 (Hotmart, fallback)
   fs.writeFileSync(path.join(dist, 'pro2.html'), fazerHtml(corpoPro2))   // doonly.com.br/pro2: PRO com 1º mês por R$ 1
   fs.writeFileSync(path.join(dist, 'testes.html'), fazerHtml(corpoProFinal, true)) // doonly.com.br/testes = igual /pro, sem redirect
+
+  // (02/12) NOVA RAIZ (doonly.com.br): venda do Doonly vitalício R$ 17 pagamento único via Wiapy.
+  // Clona a /vitalicio, troca checkout Hotmart → Wiapy, preço R$ 17,90 → R$ 17 e adiciona link discreto pra /gratis no rodapé.
+  let corpoRaizR17 = corpoVitalicio.split(HOTMART_VT_URL_FINAL).join(WIAPY_VITALICIO)
+  const TROCAS_R17: [string, string][] = [
+    ['Quero o vitalício por R$ 17,90', 'Quero o vitalício por R$ 17'],
+    ['Doonly vitalício por R$ 17,90', 'Doonly vitalício por R$ 17'],
+    ['R$ 17,90 vitalício', 'R$ 17 vitalício'],
+    ['R$ 17,90 (pagamento único)', 'R$ 17 (pagamento único)'],
+    ['Pagamento único de R$ 17,90', 'Pagamento único de R$ 17'],
+    ['Pagamento único de R$ 17,90.', 'Pagamento único de R$ 17.'],
+    ['<b>Pagamento único de R$ 17,90</b>', '<b>Pagamento único de R$ 17</b>'],
+    ['paga R$ 17,90 uma única vez', 'paga R$ 17 uma única vez'],
+    ['R$ 17,90', 'R$ 17'],
+  ]
+  for (const [de, para] of TROCAS_R17) corpoRaizR17 = corpoRaizR17.split(de).join(para)
+  // Link discreto pra /gratis no rodapé (uma linha a mais, não compete com o botão de compra)
+  const RODAPE_DE = '<a class="dl-rodape__link" href="https://doonly.com.br/termos">Termos de Uso</a>'
+  const RODAPE_PARA = RODAPE_DE + '\n\t\t\t<a class="dl-rodape__link" href="/gratis">Usar o Doonly grátis</a>'
+  if (corpoRaizR17.includes(RODAPE_DE)) corpoRaizR17 = corpoRaizR17.replace(RODAPE_DE, RODAPE_PARA)
+  fs.writeFileSync(app, fazerHtml(corpoRaizR17))                          // doonly.com.br: venda R$ 17 vitalício (Wiapy)
 }
