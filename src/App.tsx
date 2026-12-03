@@ -57,6 +57,7 @@ if (typeof window !== "undefined") {
   }
 }
 const EsqueciSenha = lazy(() => import("@/pages/EsqueciSenha"));
+const Vip = lazy(() => import("@/pages/Vip"));
 const Aparelhos = lazy(() => import("@/pages/Aparelhos")); // (20/11) conferência interna: o app em vários tamanhos de tela
 const ResetPassword = lazy(() => import("@/pages/ResetPassword"));
 const Termos = lazy(() => import("@/pages/Termos"));
@@ -534,6 +535,8 @@ export default function App() {
         <Route path="/login" element={<Auth />} />
         <Route path="/aparelhos" element={<Aparelhos />} />
         <Route path="/cadastro" element={<Auth />} />
+        {/* (02/12) link de "acesso vitalicio" entregue em checkouts externos (Wiapy etc.) */}
+        <Route path="/vip/:codigo" element={<Vip />} />
         <Route path="/termos" element={<Termos />} />
         <Route path="/privacidade" element={<Privacidade />} />
         <Route path="/excluir-conta" element={<ExcluirConta />} />

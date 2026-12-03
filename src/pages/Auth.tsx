@@ -11,6 +11,7 @@ import { definirSessaoTemporaria } from "@/lib/sessaoTemporaria";
 import { mascaraTelefone } from "@/lib/telefone";
 import { explicarErro, erroDeConexao } from "@/lib/erros";
 import { Eye, EyeSlash, Check, ArrowRight } from "@phosphor-icons/react";
+import { aplicarCupomSalvo } from "@/pages/Vip";
 
 /** (29/10 · 4.78) a página de vendas (o login no computador leva pra lá, pra quem quer conhecer ou comprar o Doonly) */
 // (6.158) a página de vendas agora fica na raiz (doonly.com.br); o ?site=1 mostra ela mesmo para quem já tem conta
@@ -243,6 +244,9 @@ export default function Auth() {
       const guardado = destinoDepoisDoLogin();
       const ehAdmin = (signInData.user?.email || "").toLowerCase() === "gestao@doonly.com.br";
       const dest = ehAdmin ? (guardado?.startsWith("/admin") ? guardado : "/admin") : (guardado || "/inicio");
+      // (02/12) se a visitante entrou vindo de /vip/<codigo> (link entregue em checkouts externos),
+      // ativa o PRO vitalício antes de mandar pro app. Silencioso: a RPC resolve e segue.
+      await aplicarCupomSalvo();
       setFading(true);
       setTimeout(() => navigate(dest), 700);
     } catch (err) {
@@ -472,6 +476,8 @@ export default function Auth() {
         localStorage.removeItem("doonly_tour_inicio_visto");
       } catch { /* sem localStorage: nada a limpar */ }
 
+      // (02/12) idem login: aplica cupom vitalício se a visitante veio de /vip/<codigo>
+      await aplicarCupomSalvo();
       setFading(true);
       setTimeout(() => navigate("/inicio"), 700);
     } catch (err) {
