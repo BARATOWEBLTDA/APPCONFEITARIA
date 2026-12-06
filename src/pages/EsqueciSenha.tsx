@@ -7,6 +7,7 @@ import { linkWhatsApp } from "@/lib/telefone";
 import IconeWhatsApp from "@/components/IconeWhatsApp";
 import { Botao, Campo } from "@/components/base";
 import { TelaConta } from "@/components/conta/TelaConta";
+import { WHATSAPP_EQUIPE } from "@/components/billing/EquipeMonta";
 
 /**
  * Esqueci a senha (refeita em 07/10 no desenho do login).
@@ -15,7 +16,7 @@ import { TelaConta } from "@/components/conta/TelaConta";
  */
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // (21/10) WhatsApp da equipe Doonly (o mesmo das boas-vindas), pra quem não lembra o e-mail
-const ZAP_SUPORTE = linkWhatsApp("11978414991", "Oi! Não lembro qual e-mail usei para criar minha conta no Doonly.");
+const ZAP_SUPORTE = linkWhatsApp(WHATSAPP_EQUIPE, "Oi! Não lembro qual e-mail usei para criar minha conta no Doonly.");
 const ESPERA = 60; // segundos até poder pedir o e-mail de novo (o servidor recusa antes disso)
 
 const validarEmail = (v: string) => {

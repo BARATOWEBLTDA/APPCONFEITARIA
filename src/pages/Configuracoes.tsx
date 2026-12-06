@@ -16,6 +16,7 @@ import TermosModal from "@/components/TermosModal";
 import EditarPerfilModal from "@/components/EditarPerfilModal";
 import InstalarAppCard from "@/components/InstalarAppCard";
 import { VERSAO_APP } from "@/lib/versao";
+import { WHATSAPP_EQUIPE } from "@/components/billing/EquipeMonta";
 import { recarregarLimpo } from "@/lib/recarregarLimpo";
 import JanelaSair from "@/components/JanelaSair";
 import "./configuracoes.css";
@@ -303,7 +304,7 @@ export default function Configuracoes({ secao = "app" }: { secao?: "conta" | "ap
               else if (a.ir === "termos") setTermosOpen(true);
               else if (a.ir === "avancado") pedirExclusao();
               else if (a.ir === "sobre") setSobreOpen(true);
-              else if (a.ir === "suporte") window.open(`https://wa.me/5511978414991?text=${encodeURIComponent("Olá! Preciso de ajuda com o Doonly.")}`, "_blank", "noopener");
+              else if (a.ir === "suporte") window.open(`https://wa.me/${WHATSAPP_EQUIPE}?text=${encodeURIComponent("Olá! Preciso de ajuda com o Doonly.")}`, "_blank", "noopener");
               else navigate(a.ir, { state: { de: "/configuracoes", ...(a.ir === "/cardapio-config" && a.abrir === "ent" ? { secao: "entrega" } : a.abrir ? { abrir: a.abrir } : {}) } });
             };
             return (
@@ -350,7 +351,7 @@ export default function Configuracoes({ secao = "app" }: { secao?: "conta" | "ap
             </ItemConfig>
             {/* (10/11) a Central de Ajuda saiu: o suporte fica aqui, direto no WhatsApp */}
             <ItemConfig icone={<WhatsappLogo size={20} weight="bold" />} nome="Falar com o suporte" apoio="Tire dúvidas pelo WhatsApp"
-              onClick={() => window.open(`https://wa.me/5511978414991?text=${encodeURIComponent("Olá! Preciso de ajuda com o Doonly.")}`, "_blank", "noopener")} />
+              onClick={() => window.open(`https://wa.me/${WHATSAPP_EQUIPE}?text=${encodeURIComponent("Olá! Preciso de ajuda com o Doonly.")}`, "_blank", "noopener")} />
             {/* (10/11) sem a Central de Ajuda, relatar e sugerir ficam aqui */}
             <ItemConfig icone={<Bug size={20} weight="bold" />} nome="Relatar um problema" apoio="Algo não funcionou" onClick={() => navigate("/relatar-problema", { state: { de: "/configuracoes" } })} />
             <ItemConfig icone={<Lightbulb size={20} weight="bold" />} nome="Sugerir uma melhoria" apoio="Sua ideia pode virar recurso" onClick={() => navigate("/solicitar-recurso", { state: { de: "/configuracoes" } })} />

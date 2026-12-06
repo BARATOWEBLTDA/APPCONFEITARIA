@@ -12,7 +12,7 @@ import { usePlano } from "@/hooks/usePlano";
 import { useProfile } from "@/hooks/useProfile";
 import "./equipeMonta.css";
 
-export const WHATSAPP_EQUIPE = "5511978414991";
+export const WHATSAPP_EQUIPE = "5511942177425";
 
 /** abre o WhatsApp da equipe com o pedido de montagem já escrito */
 export function pedirMontagem(nome?: string | null, loja?: string | null) {

@@ -10,13 +10,14 @@ import AppPageHeader from '@/components/AppPageHeader'
 import IconeWhatsApp from '@/components/IconeWhatsApp'
 import { ARTIGOS, TEMAS, artigosDoTema, semAcentoAjuda, textoDoArtigo, type TemaId } from '@/lib/ajuda'
 import { voltarOuIr } from '@/lib/voltar'
+import { WHATSAPP_EQUIPE } from '@/components/billing/EquipeMonta'
 import './centralAjuda.css'
 
 export const ICONE_TEMA: Record<TemaId, Icon> = {
   primeiros: Sparkle, vendas: CalendarCheck, cardapio: Storefront, cadastros: Notebook,
   preco: ChartLineUp, financeiro: CurrencyDollar, orcamentos: FileText, conta: Crown,
 }
-const WHATS = `https://wa.me/5511978414991?text=${encodeURIComponent('Olá! Preciso de ajuda com o Doonly.')}`
+const WHATS = `https://wa.me/${WHATSAPP_EQUIPE}?text=${encodeURIComponent('Olá! Preciso de ajuda com o Doonly.')}`
 const qtd = (n: number) => (n ? `${n} ${n === 1 ? 'artigo' : 'artigos'}` : 'Em breve')
 
 function Linha({ slug, titulo, resumo }: { slug: string; titulo: string; resumo: string }) {

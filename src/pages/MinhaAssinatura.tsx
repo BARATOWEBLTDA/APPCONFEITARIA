@@ -7,7 +7,7 @@ import AppPageHeader from "@/components/AppPageHeader";
 import { CaretLeft, CaretRight, Check, HandHeart, Receipt } from "@phosphor-icons/react";
 import { LIMITES, SO_PRO, DESTINO } from "@/lib/recursosPro";
 import { abrirDooIA } from "@/components/MenuContaItens";
-import { pedirMontagem } from "@/components/billing/EquipeMonta";
+import { pedirMontagem, WHATSAPP_EQUIPE } from "@/components/billing/EquipeMonta";
 import IconeWhatsApp from "@/components/IconeWhatsApp";
 import { supabase } from "@/lib/supabase";
 import { usePlano } from "@/hooks/usePlano";
@@ -23,7 +23,6 @@ import { voltarOuIr } from "@/lib/voltar"; // 11/10: seta de voltar que funciona
  * (21/10) O valor em destaque e só linhas com informação (sem "—"); o que está liberado; duas ajudas claras
  * (WhatsApp da equipe e a área de compras da Hotmart, com os recibos). Computador em duas colunas.
  */
-const WHATSAPP_EQUIPE = "5511978414991";
 const VALOR = "R$ 29,90";
 /** Área do comprador da Hotmart: compras, assinaturas e recibos */
 const HOTMART_COMPRAS = "https://consumer.hotmart.com/purchase";
