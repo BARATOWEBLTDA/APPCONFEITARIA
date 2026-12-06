@@ -965,6 +965,11 @@ ${corpoPagina}
     ['R$ 17,90', 'R$ 17'],
   ]
   for (const [de, para] of TROCAS_R17) corpoRaizR17 = corpoRaizR17.split(de).join(para)
+  // (06/12) Barra do topo da raiz: sai a oferta e entra a frase de posicionamento.
+  const BARRA_R17_DE = '<span class="p2-unico"><b>OFERTA ESPECIAL</b> — Doonly vitalício por R$ 17 <small style="opacity:.85">(de R$ 497)</small>. Por tempo limitado.</span>'
+  const BARRA_R17_PARA = '<span class="p2-unico">O melhor app para Confeitarias</span>'
+  if (!corpoRaizR17.includes(BARRA_R17_DE)) throw new Error('raiz R$ 17: barra do topo não encontrada')
+  corpoRaizR17 = corpoRaizR17.replace(BARRA_R17_DE, BARRA_R17_PARA)
   // Link discreto pra /gratis no rodapé (uma linha a mais, não compete com o botão de compra)
   const RODAPE_DE = '<a class="dl-rodape__link" href="https://doonly.com.br/termos">Termos de Uso</a>'
   const RODAPE_PARA = RODAPE_DE + '\n\t\t\t<a class="dl-rodape__link" href="/gratis">Usar o Doonly grátis</a>'
